@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIMUGO 医代合规通 · 产品规划文档</title>
+<style>
+:root {
+  --color-text-primary: #111827;
+  --color-text-secondary: #4b5563;
+  --color-text-tertiary: #6b7280;
+  --color-bg: #ffffff;
+  --color-bg-section: #f9fafb;
+  --color-bg-elevated: #fafafa;
+  --color-border: #e5e7eb;
+  --color-border-strong: #d1d5db;
+  --color-accent: #0F6E56;
+  --color-accent-light: #E1F5EE;
+  --color-accent-bg: #f0faf6;
+  --color-value: #BA7517;
+  --color-value-light: #FAEEDA;
+  --color-value-bg: #fdf8ee;
+  --color-info: #185FA5;
+  --color-info-light: #E6F1FB;
+  --color-warning: #A32D2D;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--color-text-primary);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 56px 32px 80px;
+}
+
+/* Header */
+.doc-header {
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 36px;
+  margin-bottom: 48px;
+}
+
+.doc-meta {
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  font-weight: 500;
+}
+
+.doc-header h1 {
+  font-size: 42px;
+  font-weight: 600;
+  margin: 0 0 10px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.doc-subtitle {
+  font-size: 18px;
+  color: var(--color-text-secondary);
+  margin: 0 0 28px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.doc-info {
+  display: flex;
+  gap: 0;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--color-text-tertiary);
+}
+
+.doc-info span {
+  position: relative;
+  padding: 0 16px 0 0;
+  margin-right: 16px;
+}
+
+.doc-info span:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 1px;
+  height: 12px;
+  background: var(--color-border);
+  transform: translateY(-50%);
+}
+
+.doc-info span:last-child {
+  padding-right: 0;
+  margin-right: 0;
+}
+
+/* Countdown banner */
+.countdown {
+  background: linear-gradient(to right, #FAEEDA 0%, #fdf8ee 100%);
+  border: 1px solid #EF9F27;
+  border-radius: 10px;
+  padding: 14px 20px;
+  margin: 24px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+}
+
+.countdown-icon {
+  font-size: 18px;
+}
+
+.countdown-text {
+  color: #633806;
+}
+
+.countdown-text strong {
+  color: #412402;
+  font-weight: 600;
+}
+
+/* TOC */
+.toc {
+  background: var(--color-bg-section);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 24px 28px;
+  margin: 0 0 56px;
+}
+
+.toc-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-tertiary);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.toc ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  columns: 2;
+  column-gap: 32px;
+}
+
+.toc li {
+  margin-bottom: 8px;
+  font-size: 14px;
+  break-inside: avoid;
+}
+
+.toc a {
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.toc a:hover {
+  color: var(--color-accent);
+}
+
+.toc-num {
+  color: var(--color-text-tertiary);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  min-width: 18px;
+}
+
+/* Sections */
+main section {
+  margin-bottom: 64px;
+  scroll-margin-top: 24px;
+}
+
+main h2 {
+  font-size: 28px;
+  font-weight: 600;
+  margin: 0 0 8px;
+  letter-spacing: -0.015em;
+  color: var(--color-text-primary);
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+main h2 .section-num {
+  font-size: 14px;
+  color: var(--color-text-tertiary);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
+}
+
+main h2 + .section-lead {
+  font-size: 16px;
+  color: var(--color-text-secondary);
+  margin: 0 0 28px;
+  line-height: 1.65;
+}
+
+main h3 {
+  font-size: 19px;
+  font-weight: 600;
+  margin: 36px 0 14px;
+  color: var(--color-text-primary);
+}
+
+main h4 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 20px 0 8px;
+  color: var(--color-text-primary);
+}
+
+main p {
+  margin: 0 0 16px;
+  color: var(--color-text-secondary);
+}
+
+main p strong, main strong {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+main code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  background: var(--color-bg-section);
+  padding: 1px 6px;
+  border-radius: 4px;
+  color: var(--color-text-primary);
+}
+
+/* Callouts */
+.callout {
+  background: var(--color-bg-section);
+  border-left: 3px solid var(--color-accent);
+  padding: 16px 22px;
+  margin: 20px 0;
+  border-radius: 0 8px 8px 0;
+}
+
+.callout.value {
+  border-left-color: var(--color-value);
+  background: var(--color-value-bg);
+}
+
+.callout.info {
+  border-left-color: var(--color-info);
+  background: var(--color-info-light);
+}
+
+.callout.warn {
+  border-left-color: var(--color-warning);
+  background: #FCEBEB;
+}
+
+.callout p:last-child { margin-bottom: 0; }
+
+.callout-title {
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+/* Provision card */
+.provision {
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin: 14px 0;
+  background: var(--color-bg);
+}
+
+.provision-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.provision-num {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-accent);
+  letter-spacing: 0.04em;
+}
+
+.provision-tag {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  background: var(--color-value-light);
+  color: #633806;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.provision-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin: 0 0 8px;
+}
+
+.provision-quote {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  border-left: 2px solid var(--color-border-strong);
+  padding-left: 14px;
+  margin: 8px 0 12px;
+  font-style: normal;
+}
+
+.provision-implication {
+  font-size: 14px;
+  color: var(--color-text-primary);
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--color-border);
+}
+
+.provision-implication strong {
+  color: var(--color-accent);
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 14px;
+}
+
+th, td {
+  text-align: left;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: top;
+  line-height: 1.6;
+}
+
+th {
+  background: var(--color-bg-section);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  border-bottom: 2px solid var(--color-border-strong);
+}
+
+td { color: var(--color-text-secondary); }
+td strong { color: var(--color-text-primary); }
+
+table.sku th:first-child,
+table.sku td:first-child { width: 110px; }
+
+table.mapping th:first-child,
+table.mapping td:first-child { width: 140px; }
+table.mapping th:nth-child(3),
+table.mapping td:nth-child(3) { width: 130px; }
+
+/* Layer cards (for detailed layer descriptions) */
+.layer-detail {
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 22px 26px;
+  margin: 14px 0;
+  background: var(--color-bg);
+}
+
+.layer-detail.l4 {
+  border-color: #EF9F27;
+  background: var(--color-value-bg);
+  border-width: 1.5px;
+}
+
+.layer-detail.l1 {
+  border-style: dashed;
+  border-color: var(--color-accent);
+}
+
+.layer-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.layer-detail-name {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.layer-detail-name .layer-tag {
+  display: inline-block;
+  margin-left: 8px;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: var(--color-value-light);
+  color: #633806;
+  font-weight: 500;
+  vertical-align: middle;
+}
+
+.layer-detail-name .layer-tag.private {
+  background: var(--color-accent-light);
+  color: #04342C;
+}
+
+.layer-detail-reg {
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+}
+
+.layer-detail-modules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 14px;
+}
+
+.module-pill {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: var(--color-bg-section);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+}
+
+.layer-detail.l4 .module-pill {
+  background: white;
+  border-color: #EF9F27;
+}
+
+.layer-detail-purpose {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  margin-top: 6px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--color-border);
+  line-height: 1.65;
+}
+
+/* Architecture SVG container */
+.architecture-svg-container {
+  background: var(--color-bg-section);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 28px;
+  margin: 24px 0;
+  overflow-x: auto;
+}
+
+.architecture-svg-container svg {
+  width: 100%;
+  min-width: 720px;
+  height: auto;
+  display: block;
+}
+
+.architecture-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--color-border);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid;
+}
+
+.legend-swatch.gray { background: #F1EFE8; border-color: #888780; }
+.legend-swatch.teal { background: #E1F5EE; border-color: #1D9E75; }
+.legend-swatch.amber { background: #FAEEDA; border-color: #BA7517; }
+
+/* Roadmap */
+.roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.sprint-card {
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 22px 22px 20px;
+  background: var(--color-bg-section);
+  position: relative;
+}
+
+.sprint-card.current::before {
+  content: '当前';
+  position: absolute;
+  top: -10px;
+  right: 16px;
+  font-size: 11px;
+  padding: 3px 10px;
+  background: var(--color-accent);
+  color: white;
+  border-radius: 10px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.sprint-card h4 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  color: var(--color-accent);
+}
+
+.sprint-time {
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+  margin-bottom: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sprint-card ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.sprint-card li {
+  padding-left: 16px;
+  position: relative;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.sprint-card li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 8px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.sprint-goal {
+  margin-top: 14px;
+  padding: 10px 12px;
+  background: white;
+  border: 1px solid var(--color-accent-light);
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--color-accent);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Role table styling */
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+
+.role-card {
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 18px 20px;
+  background: var(--color-bg);
+}
+
+.role-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 4px;
+}
+
+.role-layer {
+  font-size: 11px;
+  color: var(--color-accent);
+  letter-spacing: 0.04em;
+  font-weight: 500;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.role-desc {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* Differentiation grid */
+.diff-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 18px 0;
+}
+
+.diff-card {
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 18px 22px;
+  background: var(--color-bg);
+}
+
+.diff-card h4 {
+  font-size: 14px;
+  margin: 0 0 12px;
+  color: var(--color-text-tertiary);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.diff-card.simugo h4 { color: var(--color-accent); }
+
+.diff-card ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.diff-card li {
+  padding-left: 18px;
+  position: relative;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.diff-card.base li::before {
+  content: '−';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--color-text-tertiary);
+  font-weight: 600;
+}
+
+.diff-card.simugo li::before {
+  content: '+';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+/* Footer */
+footer {
+  margin-top: 80px;
+  padding: 28px 0;
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+  letter-spacing: 0.02em;
+}
+
+footer p { margin: 4px 0; color: var(--color-text-tertiary); }
+
+/* SVG-specific font setup for Chinese */
+.architecture-svg-container svg text {
+  font-family: var(--font-sans);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container { padding: 32px 20px 48px; }
+  .doc-header h1 { font-size: 30px; }
+  main h2 { font-size: 22px; }
+  main h3 { font-size: 17px; }
+  .toc ol { columns: 1; }
+  .diff-grid { grid-template-columns: 1fr; }
+  table { font-size: 13px; }
+  th, td { padding: 10px 12px; }
+}
+
+@media print {
+  body { font-size: 12pt; }
+  .container { max-width: 100%; padding: 24px; }
+  .architecture-svg-container,
+  .layer-detail,
+  .sprint-card,
+  .role-card,
+  .provision { page-break-inside: avoid; }
+  .toc { page-break-after: always; }
+  main section { page-break-before: auto; }
+  main h2 { page-break-after: avoid; }
+  a { color: inherit; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header class="doc-header">
+  <div class="doc-meta">SIMUGO · 内部产品规划文档</div>
+  <h1>医代合规通</h1>
+  <p class="doc-subtitle">基于《医药代表管理办法》的合规培训考核解决方案</p>
+  <div class="doc-info">
+    <span>Version 1.0</span>
+    <span>2026 年 5 月 8 日</span>
+    <span>上海逸禾教育科技有限公司</span>
+    <span>机密 · 内部使用</span>
+  </div>
+  <div class="countdown">
+    <span class="countdown-icon">⏱</span>
+    <span class="countdown-text">距《医药代表管理办法》正式施行（2026 年 8 月 1 日）<strong>仅剩约 85 天</strong>，存量医药代表需在此之前完成合规培训与考核闭环。</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="toc-title">目录</div>
+  <ol>
+    <li><a href="#bg"><span class="toc-num">01</span> 政策背景</a></li>
+    <li><a href="#opportunity"><span class="toc-num">02</span> 核心条款与市场机会</a></li>
+    <li><a href="#positioning"><span class="toc-num">03</span> 产品定位</a></li>
+    <li><a href="#architecture"><span class="toc-num">04</span> 产品架构图</a></li>
+    <li><a href="#layers"><span class="toc-num">05</span> 六层架构详解</a></li>
+    <li><a href="#sku"><span class="toc-num">06</span> SKU 三档划分</a></li>
+    <li><a href="#mapping"><span class="toc-num">07</span> 法规条款对照</a></li>
+    <li><a href="#roles"><span class="toc-num">08</span> 用户角色与权限</a></li>
+    <li><a href="#roadmap"><span class="toc-num">09</span> 实施路线图</a></li>
+    <li><a href="#diff"><span class="toc-num">10</span> 差异化定位</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<section id="bg">
+  <h2><span class="section-num">01</span>政策背景</h2>
+  <p class="section-lead">2026 年 5 月 7 日，国家药品监督管理部门联合卫生健康委、中医药局、疾控局发布《医药代表管理办法》，并将于 2026 年 8 月 1 日起正式施行，《医药代表备案管理办法（试行）》同时废止。</p>
+
+  <p>新办法的核心变化在于，将医药代表的从业准入、培训考核、行为规范从"行业自律"升级为<strong>法定义务</strong>，并设立了药品上市许可持有人（MAH）与医疗卫生机构的双向追责机制。</p>
+
+  <p>对培训考核领域而言，两条核心条款叠加产生了全新的市场需求：</p>
+
+  <div class="callout">
+    <div class="callout-title">第十条第三款</div>
+    <p>医药代表必须"经药品上市许可持有人培训并考核合格"才可上岗——意味着每一位医药代表的从业资格都必须有可追溯、可审计的培训考核记录。</p>
+  </div>
+
+  <div class="callout">
+    <div class="callout-title">第十一条第三款</div>
+    <p>药品上市许可持有人不得向医药代表分配药品销售任务——重新定义了医药代表的角色，从销售岗转向纯粹的学术推广岗。</p>
+  </div>
+
+  <p>这两个变化叠加的实际效果是：全国数以百万计的医药代表需要在 2026 年 8 月 1 日之前完成<strong>系统化、可证明、面向学术推广能力</strong>的合规培训与考核。这正是 SIMUGO 医代合规通的市场窗口。</p>
+</section>
+
+<section id="opportunity">
+  <h2><span class="section-num">02</span>核心条款与市场机会</h2>
+  <p class="section-lead">本节将办法中四条最具产品落地价值的条款抽出，逐条对应到 SIMUGO 可承接的需求。</p>
+
+  <div class="provision">
+    <div class="provision-header">
+      <span class="provision-num">第十条 · 第三款</span>
+      <span class="provision-tag">最强机会</span>
+    </div>
+    <div class="provision-title">培训考核成为法定准入条件</div>
+    <p class="provision-quote">"经药品上市许可持有人培训并考核合格"才可成为医药代表。</p>
+    <p class="provision-implication"><strong>对 SIMUGO 的意义：</strong>将培训考核从"建议做"变为"必须做"，且考核记录必须可审计、可追溯。SIMUGO 的 Layer 2 / Layer 3 评估架构与五任务 JSON Schema 直接产出可签字、可导出的考核证据链。</p>
+  </div>
+
+  <div class="provision">
+    <div class="provision-header">
+      <span class="provision-num">第十一条 · 第三款</span>
+      <span class="provision-tag">角色重构</span>
+    </div>
+    <div class="provision-title">禁止向医药代表分配销售任务</div>
+    <p class="provision-quote">药品上市许可持有人不得向医药代表分配药品销售任务。</p>
+    <p class="provision-implication"><strong>对 SIMUGO 的意义：</strong>医药代表的角色从"销售岗"转为"学术推广岗"，意味着行业需要重建培训内容体系——从"怎么卖更多"转向"怎么在不能谈销量、不能给好处、不能夸大疗效的前提下，把药品信息有效传递给医生"。SIMUGO 的对话训练场景正是为此设计。</p>
+  </div>
+
+  <div class="provision">
+    <div class="provision-header">
+      <span class="provision-num">第二十四条</span>
+      <span class="provision-tag">9 条红线</span>
+    </div>
+    <div class="provision-title">医药代表九条行为禁令</div>
+    <p class="provision-quote">医药代表不得承担销售任务、统计医师处方量、提供回扣、给予财物、误导医生用药、隐匿不良反应、非法收集患者或医院内部信息等。</p>
+    <p class="provision-implication"><strong>对 SIMUGO 的意义：</strong>这些行为没有标准答案、必须靠演练形成判断力——属于沟通训练的核心场景。SIMUGO 已在亨特医疗成功实践的"异议处理"场景可直接横向复制。</p>
+  </div>
+
+  <div class="provision">
+    <div class="provision-header">
+      <span class="provision-num">第二十六条</span>
+      <span class="provision-tag">合规审计</span>
+    </div>
+    <div class="provision-title">违规需纠正、严重需公示</div>
+    <p class="provision-quote">医药代表违反规定，药品上市许可持有人应当及时纠正；情节严重的，应当解除授权、注销备案，并向社会公示。</p>
+    <p class="provision-implication"><strong>对 SIMUGO 的意义：</strong>合规官需要"出事时能自证清白"的证据链——SIMUGO Layer 4 合规交付层产出的个人档案、违规预警、改进追踪记录正是这一证据链的核心组成。</p>
+  </div>
+</section>
+
+<section id="positioning">
+  <h2><span class="section-num">03</span>产品定位</h2>
+
+  <div class="callout value">
+    <div class="callout-title">产品名</div>
+    <p><strong>SIMUGO 医代合规通</strong>（SIMUGO Med Rep Compliance Suite）</p>
+  </div>
+
+  <div class="callout value">
+    <div class="callout-title">一句话定位</div>
+    <p>把《医药代表管理办法》第十条、第二十一条、第二十四条的合规义务，转化为可审计、可量化、可复盘的培训考核闭环。</p>
+  </div>
+
+  <div class="callout value">
+    <div class="callout-title">核心价值主张</div>
+    <p>不是"提升医药代表能力"，而是<strong>"在 8 月 1 日合规检查到来时，你手上有完整的证据链"</strong>。</p>
+  </div>
+
+  <p>这一定位决定了产品的真正买单方是<strong>合规官 / 法务 / QA</strong>，而不是 L&amp;D 培训部门。L&amp;D 关心"代表能力提升"，但合规驱动的预算掌握在合规和法务手里——他们关心的是"出事时有没有证据链"。</p>
+</section>
+
+<section id="architecture">
+  <h2><span class="section-num">04</span>产品架构图</h2>
+  <p class="section-lead">SIMUGO 医代合规通采用六层架构，从底层法规知识底座向上构建，价值最终在 Layer 4 合规交付层沉淀。每一核心层均直接对应《医药代表管理办法》中的具体条款。</p>
+
+  <div class="architecture-svg-container">
+    <svg viewBox="0 0 920 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="archtitle archdesc">
+      <title id="archtitle">SIMUGO 医代合规通六层产品架构</title>
+      <desc id="archdesc">六层产品架构详解：从底部法规知识底座到顶部集成层，每层包含 3-6 个核心模块，标注对应医药代表管理办法条款。客户产品资料和法规更新作为外部输入，合规证据链作为对外输出。</desc>
+
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+        <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#BA7517" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+        <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+      </defs>
+
+      <!-- Layer 5: 集成层 (gray, dashed) -->
+      <g>
+        <rect x="130" y="30" width="640" height="80" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="0.5" stroke-dasharray="5 4"/>
+        <text x="146" y="52" font-size="14" font-weight="500" fill="#2C2C2A">Layer 5 · 集成层</text>
+        <text x="754" y="52" text-anchor="end" font-size="12" fill="#5F5E5A">外部边界</text>
+        <!-- 4 modules -->
+        <g>
+          <rect x="146" y="68" width="143" height="28" rx="4" fill="white" stroke="#888780" stroke-width="0.5"/>
+          <text x="217.5" y="82" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#2C2C2A">LMS 对接</text>
+        </g>
+        <g>
+          <rect x="299" y="68" width="143" height="28" rx="4" fill="white" stroke="#888780" stroke-width="0.5"/>
+          <text x="370.5" y="82" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#2C2C2A">HR 系统同步</text>
+        </g>
+        <g>
+          <rect x="452" y="68" width="143" height="28" rx="4" fill="white" stroke="#888780" stroke-width="0.5"/>
+          <text x="523.5" y="82" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#2C2C2A">备案平台 API</text>
+        </g>
+        <g>
+          <rect x="605" y="68" width="143" height="28" rx="4" fill="white" stroke="#888780" stroke-width="0.5"/>
+          <text x="676.5" y="82" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#2C2C2A">SSO 单点登录</text>
+        </g>
+      </g>
+
+      <!-- connector line L5-L4 -->
+      <line x1="450" y1="110" x2="450" y2="120" stroke="#cbd5e1" stroke-width="0.5" stroke-dasharray="2 2"/>
+
+      <!-- Layer 4: 合规交付层 (amber, value layer) -->
+      <g>
+        <rect x="130" y="120" width="640" height="90" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="1.2"/>
+        <text x="146" y="142" font-size="14" font-weight="600" fill="#412402">Layer 4 · 合规交付层</text>
+        <text x="305" y="142" font-size="11" fill="#854F0B">价值层</text>
+        <text x="754" y="142" text-anchor="end" font-size="12" fill="#854F0B" font-family="ui-monospace, monospace">第二十六条</text>
+        <!-- 5 modules -->
+        <g>
+          <rect x="146" y="158" width="113" height="36" rx="4" fill="white" stroke="#BA7517" stroke-width="0.5"/>
+          <text x="202.5" y="176" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#412402">个人合规档案</text>
+        </g>
+        <g>
+          <rect x="269" y="158" width="113" height="36" rx="4" fill="white" stroke="#BA7517" stroke-width="0.5"/>
+          <text x="325.5" y="176" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#412402">合规仪表盘</text>
+        </g>
+        <g>
+          <rect x="392" y="158" width="113" height="36" rx="4" fill="white" stroke="#BA7517" stroke-width="0.5"/>
+          <text x="448.5" y="176" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#412402">审计导出包</text>
+        </g>
+        <g>
+          <rect x="515" y="158" width="113" height="36" rx="4" fill="white" stroke="#BA7517" stroke-width="0.5"/>
+          <text x="571.5" y="176" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#412402">违规行为预警</text>
+        </g>
+        <g>
+          <rect x="638" y="158" width="113" height="36" rx="4" fill="white" stroke="#BA7517" stroke-width="0.5"/>
+          <text x="694.5" y="176" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#412402">改进闭环追踪</text>
+        </g>
+      </g>
+
+      <!-- Output: from L4 right -->
+      <line x1="770" y1="165" x2="800" y2="165" stroke="#BA7517" stroke-width="1.2" marker-end="url(#arrowAmber)"/>
+      <text x="805" y="160" font-size="11" font-weight="500" fill="#BA7517">合规证据链</text>
+      <text x="805" y="174" font-size="10" fill="#854F0B">监管 / 审计 / 法务</text>
+
+      <!-- connector line L4-L3 -->
+      <line x1="450" y1="210" x2="450" y2="220" stroke="#cbd5e1" stroke-width="0.5" stroke-dasharray="2 2"/>
+
+      <!-- Layer 3: 训练评估引擎 (teal) -->
+      <g>
+        <rect x="130" y="220" width="640" height="80" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="0.5"/>
+        <text x="146" y="242" font-size="14" font-weight="500" fill="#04342C">Layer 3 · 训练 + 评估引擎</text>
+        <text x="754" y="242" text-anchor="end" font-size="12" fill="#0F6E56" font-family="ui-monospace, monospace">第十条 · 三款</text>
+        <!-- 5 modules -->
+        <g>
+          <rect x="146" y="258" width="113" height="32" rx="4" fill="white" stroke="#1D9E75" stroke-width="0.5"/>
+          <text x="202.5" y="274" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#04342C">AI 角色扮演</text>
+        </g>
+        <g>
+          <rect x="269" y="258" width="113" height="32" rx="4" fill="white" stroke="#1D9E75" stroke-width="0.5"/>
+          <text x="325.5" y="274" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#04342C">五任务评估</text>
+        </g>
+        <g>
+          <rect x="392" y="258" width="113" height="32" rx="4" fill="white" stroke="#1D9E75" stroke-width="0.5"/>
+          <text x="448.5" y="274" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#04342C">三维度打分</text>
+        </g>
+        <g>
+          <rect x="515" y="258" width="113" height="32" rx="4" fill="white" stroke="#1D9E75" stroke-width="0.5"/>
+          <text x="571.5" y="274" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#04342C">行为追踪</text>
+        </g>
+        <g>
+          <rect x="638" y="258" width="113" height="32" rx="4" fill="white" stroke="#1D9E75" stroke-width="0.5"/>
+          <text x="694.5" y="274" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#04342C">复盘报告</text>
+        </g>
+      </g>
+
+      <!-- connector L3-L2 -->
+      <line x1="450" y1="300" x2="450" y2="310" stroke="#cbd5e1" stroke-width="0.5" stroke-dasharray="2 2"/>
+
+      <!-- Layer 2: 场景模板库 (teal) -->
+      <g>
+        <rect x="130" y="310" width="640" height="80" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="0.5"/>
+        <text x="146" y="332" font-size="14" font-weight="500" fill="#04342C">Layer 2 · 场景模板库</text>
+        <text x="305" y="332" font-size="11" fill="#0F6E56">跨客户复用</text>
+        <text x="754" y="332" text-anchor="end" font-size="12" fill="#0F6E56" font-family="ui-monospace, monospace">第二十一 · 二十四条</text>
+        <!-- 3 modules -->
+        <g>
+          <rect x="146" y="348" width="194" height="32" rx="4" fill="white" stroke="#1D9E75" stroke-width="0.5"/>
+          <text x="243" y="364" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#04342C">知识考核场景（10 个）</text>
+        </g>
+        <g>
+          <rect x="352" y="348" width="194" height="32" rx="4" fill="white" stroke="#1D9E75" stroke-width="0.5"/>
+          <text x="449" y="364" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#04342C">合规红线场景（12 个）</text>
+        </g>
+        <g>
+          <rect x="558" y="348" width="194" height="32" rx="4" fill="white" stroke="#1D9E75" stroke-width="0.5"/>
+          <text x="655" y="364" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#04342C">学术推广场景（8 个）</text>
+        </g>
+      </g>
+
+      <!-- connector L2-L1 -->
+      <line x1="450" y1="390" x2="450" y2="400" stroke="#cbd5e1" stroke-width="0.5" stroke-dasharray="2 2"/>
+
+      <!-- Layer 1: 药品知识层 (teal, dashed - per customer) -->
+      <g>
+        <rect x="130" y="400" width="640" height="80" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5" stroke-dasharray="6 3"/>
+        <text x="146" y="422" font-size="14" font-weight="500" fill="#04342C">Layer 1 · 药品知识层</text>
+        <text x="305" y="422" font-size="11" fill="#0F6E56">每客户独有</text>
+        <text x="754" y="422" text-anchor="end" font-size="12" fill="#0F6E56" font-family="ui-monospace, monospace">第十条 · 二款</text>
+        <!-- 6 modules -->
+        <g>
+          <rect x="146" y="438" width="93" height="32" rx="4" fill="white" stroke="#1D9E75" stroke-width="0.5"/>
+          <text x="192.5" y="454" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#04342C">药理毒理</text>
+        </g>
+        <g>
+          <rect x="249" y="438" width="93" height="32" rx="4" fill="white" stroke="#1D9E75" stroke-width="0.5"/>
+          <text x="295.5" y="454" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#04342C">功能主治</text>
+        </g>
+        <g>
+          <rect x="352" y="438" width="93" height="32" rx="4" fill="white" stroke="#1D9E75" stroke-width="0.5"/>
+          <text x="398.5" y="454" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#04342C">联合用药</text>
+        </g>
+        <g>
+          <rect x="455" y="438" width="93" height="32" rx="4" fill="white" stroke="#1D9E75" stroke-width="0.5"/>
+          <text x="501.5" y="454" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#04342C">不良反应</text>
+        </g>
+        <g>
+          <rect x="558" y="438" width="93" height="32" rx="4" fill="white" stroke="#1D9E75" stroke-width="0.5"/>
+          <text x="604.5" y="454" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#04342C">禁忌症</text>
+        </g>
+        <g>
+          <rect x="661" y="438" width="93" height="32" rx="4" fill="white" stroke="#1D9E75" stroke-width="0.5"/>
+          <text x="707.5" y="454" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#04342C">注意事项</text>
+        </g>
+      </g>
+
+      <!-- Input: customer product data into L1 -->
+      <line x1="80" y1="440" x2="125" y2="440" stroke="#1D9E75" stroke-width="1.2" marker-end="url(#arrowTeal)"/>
+      <text x="20" y="436" font-size="11" font-weight="500" fill="#0F6E56">客户产品资料</text>
+      <text x="20" y="450" font-size="10" fill="#5F5E5A">MAH 上传</text>
+
+      <!-- connector L1-L0 -->
+      <line x1="450" y1="480" x2="450" y2="490" stroke="#cbd5e1" stroke-width="0.5" stroke-dasharray="2 2"/>
+
+      <!-- Layer 0: 法规知识底座 (gray) -->
+      <g>
+        <rect x="130" y="490" width="640" height="80" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+        <text x="146" y="512" font-size="14" font-weight="500" fill="#2C2C2A">Layer 0 · 法规知识底座</text>
+        <text x="754" y="512" text-anchor="end" font-size="12" fill="#5F5E5A">SIMUGO 维护</text>
+        <!-- 5 modules -->
+        <g>
+          <rect x="146" y="528" width="113" height="32" rx="4" fill="white" stroke="#888780" stroke-width="0.5"/>
+          <text x="202.5" y="544" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#2C2C2A">35 条法规</text>
+        </g>
+        <g>
+          <rect x="269" y="528" width="113" height="32" rx="4" fill="white" stroke="#888780" stroke-width="0.5"/>
+          <text x="325.5" y="544" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#2C2C2A">卫健指引</text>
+        </g>
+        <g>
+          <rect x="392" y="528" width="113" height="32" rx="4" fill="white" stroke="#888780" stroke-width="0.5"/>
+          <text x="448.5" y="544" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#2C2C2A">中医药指引</text>
+        </g>
+        <g>
+          <rect x="515" y="528" width="113" height="32" rx="4" fill="white" stroke="#888780" stroke-width="0.5"/>
+          <text x="571.5" y="544" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#2C2C2A">疾控指引</text>
+        </g>
+        <g>
+          <rect x="638" y="528" width="113" height="32" rx="4" fill="white" stroke="#888780" stroke-width="0.5"/>
+          <text x="694.5" y="544" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#2C2C2A">行业自律规范</text>
+        </g>
+      </g>
+
+      <!-- Input: regulation updates into L0 -->
+      <line x1="80" y1="530" x2="125" y2="530" stroke="#5F5E5A" stroke-width="1" marker-end="url(#arrow)"/>
+      <text x="20" y="526" font-size="11" font-weight="500" fill="#444441">法规更新</text>
+      <text x="20" y="540" font-size="10" fill="#5F5E5A">官方发布</text>
+
+      <!-- Build direction indicator on right side -->
+      <line x1="820" y1="560" x2="820" y2="240" stroke="#9CA3AF" stroke-width="0.5" stroke-dasharray="3 3"/>
+      <line x1="820" y1="240" x2="820" y2="200" stroke="#1D9E75" stroke-width="1.2" marker-end="url(#arrowTeal)"/>
+      <text x="836" y="380" font-size="11" fill="#5F5E5A" transform="rotate(90 836 380)">价值自下而上构建</text>
+
+    </svg>
+
+    <div class="architecture-legend">
+      <div class="legend-item">
+        <span class="legend-swatch gray"></span>
+        <span>底座 / 边界层（不构成差异化）</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-swatch teal"></span>
+        <span>SIMUGO 核心引擎与资产</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-swatch amber"></span>
+        <span>合规交付价值层（决定客户付费意愿）</span>
+      </div>
+    </div>
+  </div>
+
+  <p>架构图传达三个关键设计逻辑：</p>
+
+  <p><strong>① 价值集中在 Layer 4。</strong>整个产品的"愿付价格"几乎全部沉淀在合规交付层。L0–L3 是能力，L4 才是结果——合规官、法务、QA 看的不是"我的代表训练得好不好"，而是"出事时我有没有证据链"。</p>
+
+  <p><strong>② Layer 1 是规模化的关键约束。</strong>它是唯一"每客户独有"的层，必须为每个 MAH 客户单独结构化药品知识。这一层的"上手成本"决定销售周期——其工业化流水线（产品说明书 → 六维度知识图谱的自动化工具）应该是工程优先级最高的部分。</p>
+
+  <p><strong>③ Layer 0 和 Layer 5 是"必须有但不构成差异化"。</strong>这两层应该用最小成本做到"够用"即可，避免过度投入。</p>
+</section>
+
+<section id="layers">
+  <h2><span class="section-num">05</span>六层架构详解</h2>
+  <p class="section-lead">下面按从顶到底的顺序，对每一层的功能、关键模块与法规对应关系展开说明。</p>
+
+  <div class="layer-detail">
+    <div class="layer-detail-header">
+      <span class="layer-detail-name">Layer 5 · 集成层</span>
+      <span class="layer-detail-reg">外部边界 · 企业版</span>
+    </div>
+    <div class="layer-detail-modules">
+      <span class="module-pill">LMS 对接</span>
+      <span class="module-pill">HR 系统同步</span>
+      <span class="module-pill">备案平台 API</span>
+      <span class="module-pill">SSO 单点登录</span>
+    </div>
+    <div class="layer-detail-purpose">把 SIMUGO 嵌入到客户已有的 IT 体系，使合规数据流向客户内部系统、用户身份与组织架构同步、并预留与未来国家医药代表备案平台对接的能力。这一层对外资药企和上市公司是入场券。</div>
+  </div>
+
+  <div class="layer-detail l4">
+    <div class="layer-detail-header">
+      <span class="layer-detail-name">Layer 4 · 合规交付层 <span class="layer-tag">价值层</span></span>
+      <span class="layer-detail-reg">第二十六条 · 第三十二条</span>
+    </div>
+    <div class="layer-detail-modules">
+      <span class="module-pill">个人合规档案</span>
+      <span class="module-pill">合规仪表盘</span>
+      <span class="module-pill">审计导出包</span>
+      <span class="module-pill">违规行为预警</span>
+      <span class="module-pill">改进闭环追踪</span>
+    </div>
+    <div class="layer-detail-purpose">这一层产出的所有内容必须能"直接交给监管/审计"——带时间戳的考核记录、可签名的 PDF 审计包、覆盖率与通过率仪表盘、红线触发的实时预警、违规整改的闭环证据。这一层是产品能不能卖给合规官的决定因素。</div>
+  </div>
+
+  <div class="layer-detail">
+    <div class="layer-detail-header">
+      <span class="layer-detail-name">Layer 3 · 训练 + 评估引擎</span>
+      <span class="layer-detail-reg">第十条 · 第三款</span>
+    </div>
+    <div class="layer-detail-modules">
+      <span class="module-pill">AI 医生角色扮演</span>
+      <span class="module-pill">五任务评估 Schema</span>
+      <span class="module-pill">三维度合规打分</span>
+      <span class="module-pill">行为追踪</span>
+      <span class="module-pill">复盘报告生成</span>
+    </div>
+    <div class="layer-detail-purpose">SIMUGO 已沉淀的核心技术资产，包含五任务 JSON Schema（engagement gate / stage detection / issue evaluation / moment tagging / dimension scoring）和三维度合规打分体系（知识准确性、合规红线触发、沟通有效性）。模型通过 OpenRouter + Portkey 实现模型无关，客户不被任何单一供应商锁定。</div>
+  </div>
+
+  <div class="layer-detail">
+    <div class="layer-detail-header">
+      <span class="layer-detail-name">Layer 2 · 场景模板库</span>
+      <span class="layer-detail-reg">第二十一条 · 第二十四条</span>
+    </div>
+    <div class="layer-detail-modules">
+      <span class="module-pill">知识考核（10 个）</span>
+      <span class="module-pill">合规红线（12 个）</span>
+      <span class="module-pill">学术推广（8 个）</span>
+    </div>
+    <div class="layer-detail-purpose">SIMUGO 沉淀、跨客户复用的场景资产。三大类约 30 个模板：知识考核类对齐第十条第二款的六维度药品知识；合规红线类覆盖第二十四条九种禁止行为；学术推广类对齐第二十一条三项工作内容（信息传递 / 协助合理用药 / 临床反馈收集）。</div>
+  </div>
+
+  <div class="layer-detail l1">
+    <div class="layer-detail-header">
+      <span class="layer-detail-name">Layer 1 · 药品知识层 <span class="layer-tag private">每客户独有</span></span>
+      <span class="layer-detail-reg">第十条 · 第二款</span>
+    </div>
+    <div class="layer-detail-modules">
+      <span class="module-pill">药理毒理</span>
+      <span class="module-pill">功能主治</span>
+      <span class="module-pill">联合用药</span>
+      <span class="module-pill">不良反应</span>
+      <span class="module-pill">禁忌症</span>
+      <span class="module-pill">注意事项</span>
+    </div>
+    <div class="layer-detail-purpose">客户上传产品说明书与临床数据，AI 自动结构化为六维度知识图谱（直接对应第十条第二款规定的代表必须掌握的知识范围）。这一层的工业化流水线是规模化关键——若交付能压缩到 1–2 周，扩张速度可显著提升。</div>
+  </div>
+
+  <div class="layer-detail">
+    <div class="layer-detail-header">
+      <span class="layer-detail-name">Layer 0 · 法规知识底座</span>
+      <span class="layer-detail-reg">SIMUGO 维护 · 跨客户共享</span>
+    </div>
+    <div class="layer-detail-modules">
+      <span class="module-pill">医药代表管理办法 35 条</span>
+      <span class="module-pill">卫健委指引</span>
+      <span class="module-pill">中医药局指引</span>
+      <span class="module-pill">疾控部门指引</span>
+      <span class="module-pill">行业自律规范</span>
+    </div>
+    <div class="layer-detail-purpose">所有上层模块的合规判定依据。法规更新后，由 SIMUGO 统一维护并向上传导到场景模板与评估规则，客户无需关心法规版本管理。</div>
+  </div>
+</section>
+
+<section id="sku">
+  <h2><span class="section-num">06</span>SKU 三档划分</h2>
+  <p class="section-lead">基于客户规模、合规要求等级、IT 集成需求差异，划分三档 SKU。</p>
+  <table class="sku">
+    <thead>
+      <tr>
+        <th>档位</th>
+        <th>包含层级</th>
+        <th>目标客户</th>
+        <th>定价方向</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>启用版</strong></td>
+        <td>Layer 1 + 标准场景 + 基础评估 + 个人档案</td>
+        <td>中小型药企 · 单产品线 MAH · CSO（专业组织）</td>
+        <td>按代表人头年费</td>
+      </tr>
+      <tr>
+        <td><strong>专业版</strong></td>
+        <td>启用版 + 客户定制场景（5–10 个）+ 行为追踪 + 月度合规报告 + 审计导出</td>
+        <td>中大型药企 · 合规要求严的内资药企</td>
+        <td>启用版 + 定制开发费 + 服务费</td>
+      </tr>
+      <tr>
+        <td><strong>企业版</strong></td>
+        <td>专业版 + 私有化 / 专属云 + 系统集成 + 备案平台对接 + 合规陪审服务</td>
+        <td>大型外资药企 · 跨国 MAH · 上市药企</td>
+        <td>年度合同制 · 议价</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="mapping">
+  <h2><span class="section-num">07</span>法规条款对照</h2>
+  <p class="section-lead">销售对话的核心物料：把每一个产品模块挂钩到具体法规条款，并标明可输出的合规证据。</p>
+  <table class="mapping">
+    <thead>
+      <tr>
+        <th>法规条款</th>
+        <th>法定义务</th>
+        <th>对应模块</th>
+        <th>输出证据</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>第十条 · 二款</td>
+        <td>掌握六维度药品知识</td>
+        <td>L1 知识层 + L2 知识考核场景</td>
+        <td>知识维度分数 + 错题档案</td>
+      </tr>
+      <tr>
+        <td>第十条 · 三款</td>
+        <td>培训并考核合格</td>
+        <td>L2 + L3 全链路</td>
+        <td>培训记录 + 考核证书</td>
+      </tr>
+      <tr>
+        <td>第十一条 · 三款</td>
+        <td>不得分配销售任务</td>
+        <td>L2 学术推广场景 + L3 反向校验</td>
+        <td>销售导向行为标记</td>
+      </tr>
+      <tr>
+        <td>第二十一条</td>
+        <td>三项工作内容定义</td>
+        <td>L2 学术推广场景模板</td>
+        <td>工作内容合规度评分</td>
+      </tr>
+      <tr>
+        <td>第二十四条</td>
+        <td>九条行为红线</td>
+        <td>L2 合规红线场景 + L3 红线评估</td>
+        <td>红线触发记录 + 违规预警</td>
+      </tr>
+      <tr>
+        <td>第二十六条</td>
+        <td>违规需纠正、严重需公示</td>
+        <td>L4 行为追踪 + 改进档案</td>
+        <td>纠正记录 + 改进证据</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="roles">
+  <h2><span class="section-num">08</span>用户角色与权限</h2>
+  <p class="section-lead">SIMUGO 医代合规通必须同时服务"使用者"和"决策者"——决策者购买，使用者贡献数据。</p>
+  <div class="role-grid">
+    <div class="role-card">
+      <div class="role-name">合规官 / 法务</div>
+      <div class="role-layer">PRIMARY · LAYER 4</div>
+      <p class="role-desc">直奔仪表盘和审计导出包，关心"出事时能不能自证清白"。是产品的真正买单方。</p>
+    </div>
+    <div class="role-card">
+      <div class="role-name">医学事务部（MA）</div>
+      <div class="role-layer">PRIMARY · LAYER 1</div>
+      <p class="role-desc">验证药品知识层和场景内容的学术准确性，承担合规审查时医学准确性的责任。</p>
+    </div>
+    <div class="role-card">
+      <div class="role-name">L&amp;D / 培训负责人</div>
+      <div class="role-layer">PRIMARY · LAYER 2 · 4</div>
+      <p class="role-desc">日常运营层面：配置场景、分配任务、跟进通过率，维护医药代表培训计划。</p>
+    </div>
+    <div class="role-card">
+      <div class="role-name">医药代表</div>
+      <div class="role-layer">PRIMARY · LAYER 3</div>
+      <p class="role-desc">终端用户，完成训练 + 考核。系统对其透明易用，但所有行为被持续追踪。</p>
+    </div>
+    <div class="role-card">
+      <div class="role-name">管理员</div>
+      <div class="role-layer">PRIMARY · LAYER 5</div>
+      <p class="role-desc">管理组织架构、产品线、区域权限、外部系统对接配置。</p>
+    </div>
+  </div>
+</section>
+
+<section id="roadmap">
+  <h2><span class="section-num">09</span>实施路线图</h2>
+  <p class="section-lead">围绕 8 月 1 日法规生效节点倒推，分三个 Sprint 推进。</p>
+  <div class="roadmap-grid">
+    <div class="sprint-card current">
+      <h4>Sprint 1 · MVP 启用版</h4>
+      <div class="sprint-time">2026.05 – 2026.05 月底</div>
+      <ul>
+        <li>12 个核心场景定型，亨特医疗 alpha 验证</li>
+        <li>药品知识自动结构化工具上线</li>
+        <li>个人合规档案 v1.0 + 简单导出</li>
+        <li>对外销售 Pitch + 政策解读 1 页纸</li>
+      </ul>
+      <div class="sprint-goal">目标：拿到 1 家付费客户的 LOI 或 PO</div>
+    </div>
+    <div class="sprint-card">
+      <h4>Sprint 2 · 专业版上线</h4>
+      <div class="sprint-time">2026.06 – 2026.07</div>
+      <ul>
+        <li>客户定制场景的工业化流水线</li>
+        <li>跨场次行为追踪 Dashboard</li>
+        <li>合规审计导出包（带时间戳、判分逻辑、可签名 PDF）</li>
+        <li>启动 1–2 家 CSO 渠道合作</li>
+      </ul>
+      <div class="sprint-goal">目标：3–5 家专业版付费客户</div>
+    </div>
+    <div class="sprint-card">
+      <h4>Sprint 3 · 企业版与扩张</h4>
+      <div class="sprint-time">2026.08 起 · 法规生效后</div>
+      <ul>
+        <li>私有化部署支持</li>
+        <li>至少 1 家 LMS / HR 系统对接</li>
+        <li>备案平台 API 集成（视开放节奏）</li>
+        <li>标杆客户案例公开</li>
+      </ul>
+      <div class="sprint-goal">目标：1 家大型外资药企作为标杆</div>
+    </div>
+  </div>
+</section>
+
+<section id="diff">
+  <h2><span class="section-num">10</span>差异化定位</h2>
+  <p class="section-lead">面对"为什么不直接用豆包/DeepSeek"的客户疑问，SIMUGO 的答案是：基础模型是能力，合规是体系。</p>
+  <div class="diff-grid">
+    <div class="diff-card base">
+      <h4>基础大模型方案</h4>
+      <ul>
+        <li>对话能力强，但缺少法规-场景-评估的映射</li>
+        <li>无可签字、可审计、可在监管检查时出示的证据链</li>
+        <li>一次考过 ≠ 持续合规，缺少行为闭环追踪</li>
+        <li>依赖单一模型供应商，存在锁定风险</li>
+        <li>需要客户自己组织合规专家、医学专家、培训师做内容</li>
+      </ul>
+    </div>
+    <div class="diff-card simugo">
+      <h4>SIMUGO 医代合规通</h4>
+      <ul>
+        <li>法规条款 → 场景 → 评估的完整映射体系</li>
+        <li>可签字、可审计的合规证据链直接交付</li>
+        <li>跨场次行为追踪，闭环到改进与复盘</li>
+        <li>OpenRouter + Portkey 多模型路由，客户不被锁定</li>
+        <li>30+ 场景模板 + 自动药品知识结构化，开箱即用</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>SIMUGO · 上海逸禾教育科技有限公司</p>
+  <p>本文档为内部产品规划文档，未经授权请勿外传</p>
+</footer>
+
+</div>
+</body>
+</html>
