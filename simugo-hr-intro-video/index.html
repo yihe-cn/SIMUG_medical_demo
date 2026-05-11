@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #f4f4ee;
+        color: #0e1612;
+        font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+        font-feature-settings: "tnum";
+        letter-spacing: 0;
+      }
+
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background:
+          linear-gradient(180deg, rgba(236, 241, 237, 0.84), rgba(244, 244, 238, 0.96) 42%, #f4f4ee),
+          #f4f4ee;
+      }
+
+      .ambient {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      .grid {
+        position: absolute;
+        inset: 60px 82px;
+        opacity: 0.34;
+        background-image:
+          linear-gradient(rgba(11, 61, 46, 0.08) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(11, 61, 46, 0.08) 1px, transparent 1px);
+        background-size: 72px 72px;
+        border: 1px solid rgba(11, 61, 46, 0.08);
+      }
+
+      .seal {
+        position: absolute;
+        right: 120px;
+        top: 96px;
+        width: 360px;
+        height: 360px;
+        border: 1px solid rgba(27, 92, 70, 0.18);
+        border-radius: 50%;
+      }
+
+      .seal::before,
+      .seal::after {
+        content: "";
+        position: absolute;
+        inset: 38px;
+        border: 1px solid rgba(27, 92, 70, 0.12);
+        border-radius: 50%;
+      }
+
+      .seal::after {
+        inset: 84px;
+        border-color: rgba(168, 51, 28, 0.12);
+      }
+
+      .ghost-word {
+        position: absolute;
+        left: 96px;
+        bottom: 80px;
+        color: rgba(11, 61, 46, 0.055);
+        font-size: 184px;
+        font-weight: 800;
+        line-height: 1;
+        white-space: nowrap;
+      }
+
+      .clip {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+      }
+
+      .scene-content {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 100%;
+        padding: 92px 116px 96px;
+        gap: 34px;
+      }
+
+      .scene-kicker {
+        color: #1b5c46;
+        font-size: 24px;
+        font-weight: 800;
+      }
+
+      .scene-title {
+        max-width: 1220px;
+        color: #0e1612;
+        font-size: 78px;
+        font-weight: 850;
+        line-height: 1.08;
+      }
+
+      .scene-copy {
+        max-width: 1100px;
+        color: #495449;
+        font-size: 34px;
+        font-weight: 420;
+        line-height: 1.48;
+      }
+
+      .wordmark {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        color: #0b3d2e;
+      }
+
+      .logo-mark {
+        display: grid;
+        width: 74px;
+        height: 74px;
+        place-items: center;
+        border: 2px solid #0b3d2e;
+        border-radius: 14px;
+        color: #0b3d2e;
+        font-size: 34px;
+        font-weight: 900;
+      }
+
+      .wordmark-name {
+        font-size: 34px;
+        font-weight: 900;
+      }
+
+      .wordmark-sub {
+        margin-top: 5px;
+        color: #495449;
+        font-size: 20px;
+        font-weight: 600;
+      }
+
+      .hero-layout {
+        justify-content: center;
+        padding-right: 680px;
+      }
+
+      .hero-line {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: #6a746f;
+        font-size: 26px;
+      }
+
+      .hero-chip {
+        display: inline-flex;
+        width: fit-content;
+        align-items: center;
+        gap: 10px;
+        margin-top: 14px;
+        padding: 14px 18px;
+        border: 1px solid #d6dad7;
+        border-radius: 8px;
+        background: #fcfbf6;
+        color: #0b3d2e;
+        font-size: 23px;
+        font-weight: 750;
+        box-shadow: 0 1px 2px rgba(11, 61, 46, 0.06);
+      }
+
+      .dashboard-float {
+        position: absolute;
+        right: 112px;
+        top: 180px;
+        width: 560px;
+        padding: 24px;
+        border: 1px solid #d6dad7;
+        border-radius: 12px;
+        background: rgba(252, 251, 246, 0.96);
+        box-shadow: 0 24px 64px -18px rgba(6, 26, 18, 0.28);
+      }
+
+      .float-head {
+        display: flex;
+        justify-content: space-between;
+        color: #495449;
+        font-size: 20px;
+        font-weight: 700;
+      }
+
+      .stats-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-top: 22px;
+      }
+
+      .stat-box {
+        min-height: 132px;
+        padding: 18px;
+        border: 1px solid #e4e7e3;
+        border-radius: 8px;
+        background: #fff;
+      }
+
+      .stat-num {
+        color: #0b3d2e;
+        font-family: "SF Mono", "JetBrains Mono", ui-monospace, monospace;
+        font-size: 38px;
+        font-weight: 800;
+      }
+
+      .stat-label {
+        margin-top: 10px;
+        color: #495449;
+        font-size: 18px;
+      }
+
+      .mini-bars {
+        display: grid;
+        gap: 12px;
+        margin-top: 24px;
+      }
+
+      .mini-bar {
+        height: 12px;
+        overflow: hidden;
+        border-radius: 99px;
+        background: #eceeea;
+      }
+
+      .mini-bar span {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: #1b5c46;
+      }
+
+      .pain-layout {
+        justify-content: center;
+      }
+
+      .pain-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr 1fr;
+        gap: 24px;
+        margin-top: 22px;
+      }
+
+      .pain-card {
+        min-height: 260px;
+        padding: 30px;
+        border: 1px solid #d6dad7;
+        border-radius: 10px;
+        background: #fcfbf6;
+        box-shadow: 0 1px 2px rgba(11, 61, 46, 0.05);
+      }
+
+      .pain-card.strong {
+        background: #0b3d2e;
+        color: #fcfbf6;
+      }
+
+      .pain-card h3 {
+        font-size: 38px;
+        line-height: 1.2;
+      }
+
+      .pain-card p {
+        margin-top: 28px;
+        color: inherit;
+        font-size: 25px;
+        line-height: 1.45;
+      }
+
+      .risk-tag {
+        display: inline-flex;
+        margin-bottom: 24px;
+        padding: 8px 12px;
+        border-radius: 4px;
+        background: #f7e8e0;
+        color: #a8331c;
+        font-size: 18px;
+        font-weight: 900;
+      }
+
+      .flow-layout {
+        justify-content: center;
+      }
+
+      .flow {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 22px;
+        margin-top: 26px;
+      }
+
+      .flow-step {
+        position: relative;
+        min-height: 300px;
+        padding: 28px;
+        border: 1px solid #d6dad7;
+        border-radius: 10px;
+        background: #fcfbf6;
+      }
+
+      .flow-step::after {
+        content: "";
+        position: absolute;
+        right: -22px;
+        top: 50%;
+        width: 22px;
+        height: 2px;
+        background: #1b5c46;
+      }
+
+      .flow-step:last-child::after {
+        display: none;
+      }
+
+      .flow-index {
+        color: #3d9277;
+        font-family: "SF Mono", "JetBrains Mono", ui-monospace, monospace;
+        font-size: 24px;
+        font-weight: 800;
+      }
+
+      .flow-step h3 {
+        margin-top: 36px;
+        font-size: 35px;
+        line-height: 1.16;
+      }
+
+      .flow-step p {
+        margin-top: 20px;
+        color: #495449;
+        font-size: 23px;
+        line-height: 1.45;
+      }
+
+      .knowledge-strip {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+      }
+
+      .knowledge-strip span {
+        padding: 8px 10px;
+        border: 1px solid #e0eae3;
+        border-radius: 5px;
+        background: #ecf1ed;
+        color: #1b5c46;
+        font-size: 17px;
+        font-weight: 760;
+      }
+
+      .ops-layout {
+        display: grid;
+        grid-template-columns: 520px 1fr;
+        gap: 38px;
+        align-items: stretch;
+      }
+
+      .ops-left,
+      .ops-right,
+      .audit-card {
+        border: 1px solid #d6dad7;
+        border-radius: 12px;
+        background: #fcfbf6;
+        box-shadow: 0 1px 2px rgba(11, 61, 46, 0.05);
+      }
+
+      .ops-left {
+        padding: 34px;
+      }
+
+      .ops-left h2 {
+        font-size: 52px;
+        line-height: 1.12;
+      }
+
+      .metric-stack {
+        display: grid;
+        gap: 18px;
+        margin-top: 44px;
+      }
+
+      .metric-line {
+        padding: 20px;
+        border: 1px solid #e4e7e3;
+        border-radius: 8px;
+        background: #fff;
+      }
+
+      .metric-line div {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 14px;
+        color: #495449;
+        font-size: 21px;
+        font-weight: 760;
+      }
+
+      .ops-right {
+        padding: 30px;
+      }
+
+      .table-head,
+      .rep-row {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr 0.8fr 0.9fr;
+        gap: 18px;
+        align-items: center;
+      }
+
+      .table-head {
+        padding: 0 14px 18px;
+        color: #495449;
+        font-size: 18px;
+        font-weight: 800;
+      }
+
+      .rep-row {
+        margin-top: 12px;
+        padding: 20px 14px;
+        border: 1px solid #e4e7e3;
+        border-radius: 8px;
+        background: #fff;
+        font-size: 22px;
+      }
+
+      .rep-name {
+        color: #0e1612;
+        font-weight: 850;
+      }
+
+      .status {
+        display: inline-flex;
+        width: fit-content;
+        padding: 7px 10px;
+        border-radius: 4px;
+        background: #ecf1ed;
+        color: #1b5c46;
+        font-size: 17px;
+        font-weight: 850;
+      }
+
+      .status.risk {
+        background: #f7e8e0;
+        color: #a8331c;
+      }
+
+      .audit-layout {
+        display: grid;
+        grid-template-columns: 1fr 560px;
+        gap: 44px;
+        align-items: center;
+      }
+
+      .audit-card {
+        padding: 34px;
+      }
+
+      .audit-card h3 {
+        font-size: 38px;
+      }
+
+      .audit-list {
+        display: grid;
+        gap: 16px;
+        margin-top: 28px;
+      }
+
+      .audit-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 18px;
+        border: 1px solid #e4e7e3;
+        border-radius: 8px;
+        background: #fff;
+        color: #495449;
+        font-size: 21px;
+      }
+
+      .stamp {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 240px;
+        height: 240px;
+        border: 8px solid #a8331c;
+        border-radius: 50%;
+        color: #a8331c;
+        font-size: 38px;
+        font-weight: 900;
+        transform: rotate(-12deg);
+      }
+
+      .closing-layout {
+        justify-content: center;
+        padding-right: 360px;
+      }
+
+      .closing-title {
+        max-width: 1260px;
+        color: #0b3d2e;
+        font-size: 86px;
+        font-weight: 900;
+        line-height: 1.08;
+      }
+
+      .closing-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        max-width: 1180px;
+        margin-top: 24px;
+      }
+
+      .closing-chip {
+        padding: 22px;
+        border: 1px solid #d6dad7;
+        border-radius: 8px;
+        background: #fcfbf6;
+        color: #495449;
+        font-size: 24px;
+        font-weight: 760;
+      }
+
+      .caption {
+        position: absolute;
+        top: auto;
+        left: 116px;
+        right: 116px;
+        bottom: 42px;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 18px 22px;
+        border: 1px solid rgba(11, 61, 46, 0.18);
+        border-radius: 8px;
+        background: rgba(252, 251, 246, 0.94);
+        color: #2c3832;
+        font-size: 26px;
+        line-height: 1.38;
+        box-shadow: 0 1px 2px rgba(11, 61, 46, 0.05);
+      }
+
+      .caption-label {
+        flex: 0 0 auto;
+        color: #1b5c46;
+        font-family: "SF Mono", "JetBrains Mono", ui-monospace, monospace;
+        font-size: 18px;
+        font-weight: 900;
+      }
+
+      .mono {
+        font-family: "SF Mono", "JetBrains Mono", ui-monospace, monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="46" data-width="1920" data-height="1080">
+      <div class="ambient" data-layout-ignore>
+        <div class="grid"></div>
+        <div class="seal"></div>
+        <div class="ghost-word" aria-hidden="true" data-layout-ignore>COMPLIANCE</div>
+      </div>
+
+      <audio id="narration" data-start="0" data-duration="46" data-track-index="8" src="assets/narration.wav" data-volume="1"></audio>
+
+      <section id="scene-hero" class="clip scene" data-start="0" data-duration="7.2" data-track-index="1">
+        <div class="scene-content hero-layout">
+          <div class="wordmark">
+            <div class="logo-mark">S</div>
+            <div>
+              <div class="wordmark-name">SIMUGO</div>
+              <div class="wordmark-sub">医代合规通</div>
+            </div>
+          </div>
+          <div class="scene-kicker">面向医药 HR 的代表合规训练中枢</div>
+          <h1 class="scene-title">把上岗培训、红线训练和审计证据放进同一个工作台</h1>
+          <p class="scene-copy">从新代表入职，到产品知识更新，再到飞检前的证据导出，HR 不再靠表格追进度。</p>
+          <div class="hero-chip">培训合规 · 风险闭环 · 审计就绪</div>
+        </div>
+        <div class="dashboard-float">
+          <div class="float-head">
+            <span>HR 今日态势</span>
+            <span class="mono">2026 / Q2</span>
+          </div>
+          <div class="stats-row">
+            <div class="stat-box"><div class="stat-num">86%</div><div class="stat-label">训练覆盖</div></div>
+            <div class="stat-box"><div class="stat-num">91</div><div class="stat-label">最近均分</div></div>
+            <div class="stat-box"><div class="stat-num" style="color:#a8331c">12</div><div class="stat-label">红线提示</div></div>
+          </div>
+          <div class="mini-bars">
+            <div class="mini-bar"><span style="width:86%"></span></div>
+            <div class="mini-bar"><span style="width:72%;background:#9a6500"></span></div>
+            <div class="mini-bar"><span style="width:58%;background:#a8331c"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="scene-pain" class="clip scene" data-start="7.2" data-duration="7.38" data-track-index="1">
+        <div class="scene-content pain-layout">
+          <div class="scene-kicker">HR 的合规压力，集中在三件事</div>
+          <h2 class="scene-title">培训不是完成一次，而是持续证明“代表能合规表达”</h2>
+          <div class="pain-grid">
+            <div class="pain-card strong">
+              <div class="risk-tag">REDLINE</div>
+              <h3>红线话术必须可识别</h3>
+              <p>商业贿赂、处方量承诺、患者隐私、超适应症推广，都需要在训练中留下证据。</p>
+            </div>
+            <div class="pain-card">
+              <h3>产品知识频繁更新</h3>
+              <p>说明书、适应症、禁忌症和不良反应更新后，HR 需要快速转成训练内容。</p>
+            </div>
+            <div class="pain-card">
+              <h3>审计前不能临时补材料</h3>
+              <p>代表、主管、合规团队都要看到同一份可追踪的学习与考核记录。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="scene-flow" class="clip scene" data-start="14.6" data-duration="8.4" data-track-index="1">
+        <div class="scene-content flow-layout">
+          <div class="scene-kicker">SIMUGO 的产品路径</div>
+          <h2 class="scene-title">从药品说明书到训练任务，再到个人合规档案</h2>
+          <div class="flow">
+            <div class="flow-step">
+              <div class="flow-index">01</div>
+              <h3>知识结构化</h3>
+              <p>上传说明书，拆解成六维度药品知识。</p>
+              <div class="knowledge-strip"><span>药理毒理</span><span>适应症</span><span>禁忌症</span></div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-index">02</div>
+              <h3>题库与任务</h3>
+              <p>把关键证据点转成题库、训练任务和通过标准。</p>
+              <div class="knowledge-strip"><span>AI 辅助</span><span>红线题</span><span>复测</span></div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-index">03</div>
+              <h3>代表训练</h3>
+              <p>按产品线、岗位、部门分配，追踪完成率和分数。</p>
+              <div class="knowledge-strip"><span>新入职</span><span>高级代表</span><span>主管</span></div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-index">04</div>
+              <h3>审计导出</h3>
+              <p>沉淀对话证据、评分理由、整改建议和法规条款。</p>
+              <div class="knowledge-strip"><span>第十条</span><span>第二十四条</span><span>第二十六条</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="scene-ops" class="clip scene" data-start="23" data-duration="8.4" data-track-index="1">
+        <div class="scene-content ops-layout">
+          <div class="ops-left">
+            <div class="scene-kicker">HR 看板</div>
+            <h2>一眼定位谁需要训练、复测或整改</h2>
+            <div class="metric-stack">
+              <div class="metric-line">
+                <div><span>训练完成率</span><strong>86%</strong></div>
+                <div class="mini-bar"><span style="width:86%"></span></div>
+              </div>
+              <div class="metric-line">
+                <div><span>通过率</span><strong>78%</strong></div>
+                <div class="mini-bar"><span style="width:78%;background:#1f4f6b"></span></div>
+              </div>
+              <div class="metric-line">
+                <div><span>待整改人员</span><strong>9 人</strong></div>
+                <div class="mini-bar"><span style="width:42%;background:#a8331c"></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="ops-right">
+            <div class="table-head"><span>代表</span><span>产品线</span><span>最近分数</span><span>状态</span></div>
+            <div class="rep-row"><span class="rep-name">林岚</span><span>CardioX</span><span class="mono">94</span><span class="status">已合格</span></div>
+            <div class="rep-row"><span class="rep-name">陈予</span><span>GlucoZen</span><span class="mono">76</span><span class="status risk">待整改</span></div>
+            <div class="rep-row"><span class="rep-name">周航</span><span>Respira</span><span class="mono">88</span><span class="status">进行中</span></div>
+            <div class="rep-row"><span class="rep-name">许晨</span><span>CardioX</span><span class="mono">81</span><span class="status">复训中</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="scene-audit" class="clip scene" data-start="31.4" data-duration="7.6" data-track-index="1">
+        <div class="scene-content audit-layout">
+          <div>
+            <div class="scene-kicker">审计交付</div>
+            <h2 class="scene-title">把一次训练，沉淀成可下载、可复核的合规档案</h2>
+            <p class="scene-copy">导出包包含代表基本信息、训练指标、考核记录、红线事件、评分理由、整改建议和法规条款对照。</p>
+          </div>
+          <div class="audit-card">
+            <h3>SIMUGO_合规档案_代表_2026.html</h3>
+            <div class="audit-list">
+              <div class="audit-item"><span>训练覆盖与最近分数</span><strong>完整</strong></div>
+              <div class="audit-item"><span>红线事件与对话证据</span><strong>可追溯</strong></div>
+              <div class="audit-item"><span>法规条款对照</span><strong>已关联</strong></div>
+              <div class="audit-item"><span>整改建议和下一步</span><strong>已生成</strong></div>
+            </div>
+            <div style="display:flex;justify-content:center;margin-top:16px">
+              <div class="stamp">审计就绪</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="scene-close" class="clip scene" data-start="39" data-duration="7" data-track-index="1">
+        <div class="scene-content closing-layout">
+          <div class="wordmark">
+            <div class="logo-mark">S</div>
+            <div>
+              <div class="wordmark-name">SIMUGO</div>
+              <div class="wordmark-sub">医代合规通</div>
+            </div>
+          </div>
+          <h2 class="closing-title">帮助医药 HR 把培训合规变成可交付的证据资产</h2>
+          <div class="closing-grid">
+            <div class="closing-chip">新代表上岗更快</div>
+            <div class="closing-chip">红线训练可追踪</div>
+            <div class="closing-chip">审计材料可导出</div>
+          </div>
+        </div>
+      </section>
+
+      <div id="caption-1" class="clip caption" data-start="0" data-duration="7.2" data-track-index="3">
+        <span class="caption-label">VOICE</span><span>医药 HR 面临的不是一张培训表，而是一条持续变化的合规证据链。</span>
+      </div>
+      <div id="caption-2" class="clip caption" data-start="7.2" data-duration="7.38" data-track-index="3">
+        <span class="caption-label">VOICE</span><span>SIMUGO 把代表入职、产品知识、红线训练和审计导出放进同一个工作台。</span>
+      </div>
+      <div id="caption-3" class="clip caption" data-start="14.6" data-duration="8.4" data-track-index="3">
+        <span class="caption-label">VOICE</span><span>当产品说明书更新，系统可把药品知识拆成六个维度，生成题库和训练任务。</span>
+      </div>
+      <div id="caption-4" class="clip caption" data-start="23" data-duration="8.4" data-track-index="3">
+        <span class="caption-label">VOICE</span><span>HR 能看到覆盖率、通过率、待整改人员，以及每一次代表对话中的红线证据。</span>
+      </div>
+      <div id="caption-5" class="clip caption" data-start="31.4" data-duration="7.6" data-track-index="3">
+        <span class="caption-label">VOICE</span><span>对合规团队，这是可下载、可复核的审计档案。</span>
+      </div>
+      <div id="caption-6" class="clip caption" data-start="39" data-duration="7" data-track-index="3">
+        <span class="caption-label">VOICE</span><span>SIMUGO 帮助医药 HR 把培训合规，从口头管理变成可交付的证据资产。</span>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      tl.from(".grid", { scale: 0.985, duration: 1.2, ease: "power2.out" }, 0);
+      tl.to(".seal", { scale: 1.035, rotation: 8, duration: 7.5, repeat: 5, yoyo: true, ease: "sine.inOut" }, 0);
+      tl.to(".ghost-word", { x: 42, duration: 9, repeat: 4, yoyo: true, ease: "sine.inOut" }, 0);
+
+      function enterScene(selector, at, hasCopy) {
+        tl.from(`${selector} .scene-kicker`, { y: 28, duration: 0.45, ease: "power3.out" }, at + 0.18);
+        tl.from(`${selector} .scene-title`, { y: 48, duration: 0.62, ease: "power3.out" }, at + 0.34);
+        if (hasCopy) {
+          tl.from(`${selector} .scene-copy`, { y: 34, duration: 0.5, ease: "power2.out" }, at + 0.62);
+        }
+      }
+
+      function exitScene(selector, at) {
+        tl.to(selector, { y: -30, duration: 0.38, ease: "power2.in" }, at);
+      }
+
+      enterScene("#scene-hero", 0, true);
+      tl.from("#scene-hero .wordmark", { y: 24, duration: 0.5, ease: "power2.out" }, 0.1);
+      tl.from("#scene-hero .hero-chip", { y: 22, duration: 0.45, ease: "power2.out" }, 1.05);
+      tl.from("#scene-hero .dashboard-float", { x: 90, y: 18, scale: 0.96, duration: 0.72, ease: "power3.out" }, 0.62);
+      tl.from("#scene-hero .stat-box", { y: 24, duration: 0.38, stagger: 0.08, ease: "power2.out" }, 1.12);
+      exitScene("#scene-hero", 6.75);
+
+      enterScene("#scene-pain", 7.2, false);
+      tl.from("#scene-pain .pain-card", { y: 42, duration: 0.55, stagger: 0.13, ease: "power3.out" }, 8.35);
+      exitScene("#scene-pain", 14.15);
+
+      enterScene("#scene-flow", 14.6, false);
+      tl.from("#scene-flow .flow-step", { x: 54, duration: 0.52, stagger: 0.14, ease: "power3.out" }, 15.86);
+      tl.from("#scene-flow .knowledge-strip span", { y: 12, duration: 0.28, stagger: 0.035, ease: "power2.out" }, 16.7);
+      exitScene("#scene-flow", 22.55);
+
+      tl.from("#scene-ops .ops-left", { x: -56, duration: 0.6, ease: "power3.out" }, 23.2);
+      tl.from("#scene-ops .ops-right", { x: 62, duration: 0.6, ease: "power3.out" }, 23.36);
+      tl.from("#scene-ops .metric-line", { y: 24, duration: 0.42, stagger: 0.1, ease: "power2.out" }, 24.05);
+      tl.from("#scene-ops .rep-row", { y: 28, duration: 0.42, stagger: 0.09, ease: "power2.out" }, 24.32);
+      exitScene("#scene-ops", 30.95);
+
+      enterScene("#scene-audit", 31.4, true);
+      tl.from("#scene-audit .audit-card", { x: 70, duration: 0.62, ease: "power3.out" }, 32.0);
+      tl.from("#scene-audit .audit-item", { y: 20, duration: 0.35, stagger: 0.08, ease: "power2.out" }, 32.72);
+      tl.from("#scene-audit .stamp", { scale: 1.35, rotation: 8, duration: 0.48, ease: "back.out(1.5)" }, 34.05);
+      exitScene("#scene-audit", 38.55);
+
+      tl.from("#scene-close .wordmark", { y: 28, duration: 0.48, ease: "power2.out" }, 39.22);
+      tl.from("#scene-close .closing-title", { y: 48, duration: 0.64, ease: "power3.out" }, 39.58);
+      tl.from("#scene-close .closing-chip", { y: 24, duration: 0.42, stagger: 0.1, ease: "power2.out" }, 40.45);
+
+      tl.from(".caption", { y: 22, opacity: 0, duration: 0.28, stagger: 0, ease: "power2.out" }, 0);
+      tl.to("#caption-1", { opacity: 0, duration: 0.2, ease: "power1.in" }, 7.0);
+      tl.set("#caption-1", { opacity: 0 }, 7.2);
+      tl.from("#caption-2", { y: 22, opacity: 0, duration: 0.25, ease: "power2.out" }, 7.2);
+      tl.to("#caption-2", { opacity: 0, duration: 0.2, ease: "power1.in" }, 14.4);
+      tl.set("#caption-2", { opacity: 0 }, 14.58);
+      tl.from("#caption-3", { y: 22, opacity: 0, duration: 0.25, ease: "power2.out" }, 14.6);
+      tl.to("#caption-3", { opacity: 0, duration: 0.2, ease: "power1.in" }, 22.8);
+      tl.set("#caption-3", { opacity: 0 }, 23.0);
+      tl.from("#caption-4", { y: 22, opacity: 0, duration: 0.25, ease: "power2.out" }, 23);
+      tl.to("#caption-4", { opacity: 0, duration: 0.2, ease: "power1.in" }, 31.2);
+      tl.set("#caption-4", { opacity: 0 }, 31.4);
+      tl.from("#caption-5", { y: 22, opacity: 0, duration: 0.25, ease: "power2.out" }, 31.4);
+      tl.to("#caption-5", { opacity: 0, duration: 0.2, ease: "power1.in" }, 38.8);
+      tl.set("#caption-5", { opacity: 0 }, 39.0);
+      tl.from("#caption-6", { y: 22, opacity: 0, duration: 0.25, ease: "power2.out" }, 39);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
